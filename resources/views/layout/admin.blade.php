@@ -83,6 +83,101 @@
          END: Sidebar Component
          ========================================== -->
 
+  <!-- ==========================================
+         START: Main Content Area
+         ========================================== -->
+  <div class="main-wrapper">
+
+    <!-- START: Top Navbar Component -->
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <!-- Desktop sidebar toggle (visible on large screens only) -->
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+          id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
+          <i class="bi bi-chevron-bar-left"></i>
+        </button>
+        <!-- Mobile sidebar toggle -->
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Quick Actions Dropdown -->
+        <div class="dropdown ms-2">
+          <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            id="quick-actions-dropdown">
+            <i class="bi bi-plus-lg"></i>
+            <span>Create</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
+            <li class="dropdown-header">Quick Action Shortcuts</li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="navbar-right ms-auto d-flex align-items-center">
+        <div class="dropdown">
+          <button class="btn btn-link text-decoration-none d-flex align-items-center gap-2 dropdown-toggle"
+            type="button" id="profile-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="{{ $adminAvatarUrl }}" alt="{{ $adminDisplayName }}" class="rounded-circle object-fit-cover"
+              width="34" height="34"
+              onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+            <span class="navbar-profile-name d-none d-md-inline">{{ $adminDisplayName }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header">Welcome !</li>
+            <li>
+              <a class="dropdown-item" href="{{ route('profil.edit') }}">
+                <i class="bi bi-person"></i> My Account
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <form action="{{ route('logout') }}" method="POST" class="m-0">
+                @csrf
+                <button type="submit" class="dropdown-item text-danger">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <!-- END: Top Navbar Component -->
+
+    @yield('content')
+
+    <!-- START: Footer Component -->
+    <footer class="footer-custom">
+      <div class="footer-left">
+        <span class="footer-logo">
+          <i class="bi bi-asterisk"></i> Spark Admin
+        </span>
+        <span class="footer-separator">|</span>
+        <span class="footer-copy">&copy; 2026 Made with <i class="bi bi-heart-fill text-danger footer-heart"></i> by<a
+            href="https://sparkadminpro.gumroad.com/" target="_blank">Spark Admin</a>• Distributed by <a
+            href="https://www.themewagon.com/" target="_blank">ThemeWagon</a> </span>
+      </div>
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Overview</a></li>
+          <li><a href="#" class="footer-link">Statistics</a></li>
+          <li><a href="#" class="footer-link">Help & Documentation</a></li>
+          <li><a href="#" class="footer-link">Status <span class="status-dot"></span></a></li>
+        </ul>
+      </div>
+    </footer>
+    <!-- END: Footer Component -->
+
+  </div>
+  <!-- ==========================================
+         END: Main Content Area
+         ========================================== -->
+
   <!-- Local Third-Party Libraries Script dependencies -->
   <script src="/admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/admin/assets/libs/apexcharts/apexcharts.min.js"></script>
